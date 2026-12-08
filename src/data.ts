@@ -24,10 +24,8 @@ export const projects: Project[] = [
   { slug: 'studio-sites', name: 'Studio Sites', what: 'Overview of all five concept sites, filterable by technology', stack: ['HTML', 'CSS', 'JavaScript'], live: `${pages}studio-sites/`, repo: `${gh}studio-sites`, image: 'logo.webp', logo: 'logos/ss-logo.webp' },
 ]
 
-/** Languages and tools from the GitHub profile */
 export const tools = ['TypeScript', 'JavaScript', 'PHP', 'C++', 'Python', 'Three.js', 'Tailwind']
 
-/** Everything on the Stack page: the toolbox plus the frameworks the projects use */
 export const stackItems = [...new Set([...projects.flatMap((p) => p.stack), ...tools])]
 
 export const usedIn = (tech: string) => projects.filter((p) => p.stack.includes(tech))

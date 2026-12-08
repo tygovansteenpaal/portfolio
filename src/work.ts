@@ -6,7 +6,6 @@ chrome('work')
 
 const url = (i: number) => `${base}project.html?p=${projects[i].slug}`
 
-/* ---------------- Gallery: one featured, then two columns that swing in ---------------- */
 $('#gallery').innerHTML = projects
   .map(
     (p, i) => `
@@ -23,7 +22,6 @@ function tilt() {
   const H = innerHeight
   cards.forEach((c, k) => {
     const r = c.getBoundingClientRect()
-    // 0 while the card enters at the bottom, 1 once it reaches the upper half
     const p = reduced ? 1 : clamp((H - r.top) / (H * 0.75))
     const e = 1 - Math.pow(1 - p, 3)
     const side = k % 2 === 0 ? 1 : -1
@@ -33,7 +31,6 @@ function tilt() {
 }
 tilt()
 
-/* ---------------- Full-screen viewer ---------------- */
 const fv = $('#fullview')
 const title = $<HTMLAnchorElement>('#fv-title')
 const track = $('#fv-track')
@@ -98,7 +95,6 @@ addEventListener('keydown', (e) => {
   if (e.key === 'Escape') setView('gallery')
 })
 
-/* ---------------- View switch ---------------- */
 function setView(v: string) {
   const full = v === 'full'
   document.body.classList.toggle('full', full)

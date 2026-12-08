@@ -10,7 +10,6 @@
 .ico.grid { background: radial-gradient(currentColor 1.2px, transparent 1.3px) 0 0 / 4.4px 4.5px; }
 .ico.full { border: 1px solid currentColor; border-top-width: 3px; }
 
-/* Gallery */
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 50px 18px; padding-bottom: 80px; }
 .card { position: relative; display: block; transform-origin: 50% 0; will-change: transform; }
 .card-img { overflow: hidden; aspect-ratio: 4 / 4.7; background: #ddd; }
@@ -24,7 +23,6 @@
 
 .work-end { display: flex; gap: 22px; padding: 0 0 14px; }
 
-/* Full-screen viewer */
 .fullview { position: fixed; inset: 0; z-index: 50; background: var(--black); color: var(--white); display: none; overflow: hidden; }
 .full .fullview { display: block; }
 .full .work { visibility: hidden; height: 100vh; overflow: hidden; }

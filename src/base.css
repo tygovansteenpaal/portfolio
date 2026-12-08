@@ -22,7 +22,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; text-trans
 .tag { display: inline-block; background: var(--white); color: var(--black); padding: 2px 6px 3px; font-size: 12px; font-weight: 700; }
 .tag.dark { background: var(--black); color: var(--white); }
 
-/* Bracket links */
 .bk { display: inline-flex; gap: 3px; text-transform: uppercase; font-size: 12px; font-weight: 700; line-height: 1; }
 .bk i { font-style: normal; transition: transform .25s, color .25s; }
 .bk span { position: relative; padding: 0 2px; }
@@ -32,7 +31,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; text-trans
 .bk:hover i:last-child { transform: translateX(3px); }
 .bk.on i { color: var(--mint-hi); }
 
-/* ---------------- Page transition: pink staircase ---------------- */
 .steps { position: fixed; inset: 0; z-index: 300; display: flex; pointer-events: none; }
 .steps i { flex: 1; height: 100%; background: var(--pink); transform: translateY(101%); transition: transform .55s var(--ease); }
 .steps i:nth-child(1) { transition-delay: 0ms; } .steps i:nth-child(2) { transition-delay: 45ms; }
@@ -43,7 +41,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; text-trans
 .steps.leave i { transform: translateY(-101%); }
 .steps.instant i { transition: none; }
 
-/* ---------------- Cursor ---------------- */
 .cursor { position: fixed; left: 0; top: 0; z-index: 400; pointer-events: none; display: none; mix-blend-mode: difference; }
 .has-cursor .cursor { display: block; }
 .frame { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
@@ -60,7 +57,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; text-trans
 .cursor-text > span > span { display: inline-block; animation: roll .45s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 25ms); }
 @keyframes roll { from { transform: translateY(100%); } }
 
-/* ---------------- Header ---------------- */
 .header { position: fixed; inset: 0 0 auto; z-index: 100; display: flex; justify-content: space-between; align-items: flex-start; padding: 10px; mix-blend-mode: difference; color: #fff; }
 .logo { white-space: nowrap; display: flex; flex-direction: column; font-size: 19px; font-weight: 800; line-height: .92; letter-spacing: -.02em; }
 .logo sup { font-size: 8px; margin-left: 1px; vertical-align: top; position: relative; top: 1px; }
@@ -71,7 +67,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; text-trans
 .dd:hover .dd-menu, .dd:focus-within .dd-menu { opacity: 1; visibility: visible; transform: none; }
 .dd-menu .bk { font-size: 12px; opacity: .8; }
 
-/* ---------------- Shared: lava lamp, line wipe ---------------- */
 .lava { position: absolute; inset: 0; filter: blur(70px); overflow: hidden; }
 .lava i { position: absolute; border-radius: 50%; opacity: .85; animation: blob 18s ease-in-out infinite alternate; }
 .lava i:nth-child(1) { width: 120vw; height: 110vh; left: -25vw; top: -20vh; background: var(--pink-hi); }
@@ -85,7 +80,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; text-trans
 .wipe > span { display: inline-block; clip-path: inset(-10% calc((1 - var(--wp)) * 100%) -10% 0); }
 .wipe::after { content: ''; position: absolute; top: 4%; bottom: 4%; right: 0; background: var(--white); width: calc(min(var(--wp), 1 - var(--wp)) * 60%); }
 
-/* Big uppercase display type */
 .display { font-weight: 800; line-height: .9; letter-spacing: -.04em; text-transform: uppercase; }
 
 .menu-btn { display: none; }

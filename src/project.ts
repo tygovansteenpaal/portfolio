@@ -42,10 +42,8 @@ function show(i: number, first = false) {
   $<HTMLAnchorElement>('#pj-live').href = p.live
   const hit = $<HTMLAnchorElement>('#pj-hit')
   hit.href = p.live
-  // the cursor shows where you are in the set, like a timecode
   hit.dataset.cursor = `${pad(i + 1)}/${pad(projects.length)} visit site`
   if (hit.matches(':hover')) hit.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))
-  // load the neighbours so the next switch is instant
   for (const k of [i + 1, i - 1]) new Image().src = img(projects[(k + projects.length) % projects.length].image)
   document.title = `${p.name} | Tygo van Steenpaal`
   history.replaceState(null, '', `?p=${p.slug}`)
@@ -64,7 +62,6 @@ addEventListener('keydown', (e) => {
   if (e.key === 'Escape') go(`${base}work.html`)
 })
 
-/* Swipe on touch screens */
 let tx = 0
 let ty = 0
 const pj = $('#pj')

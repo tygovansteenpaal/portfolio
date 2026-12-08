@@ -11,11 +11,9 @@ export const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 
 export type Page = 'home' | 'work' | 'project' | 'stack' | 'builds' | 'about' | 'contact'
 
-/* Mouse position, shared by every page */
 export const mouse = { x: innerWidth / 2, y: innerHeight / 2 }
 addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY })
 
-/** Header, cursor and page transition, the same on every page */
 export function chrome(page: Page, opts: { intro?: boolean } = {}) {
   const on = (p: Page | Page[]) => ([] as Page[]).concat(p).includes(page) ? ' on' : ''
   document.body.insertAdjacentHTML(
@@ -72,7 +70,6 @@ export function chrome(page: Page, opts: { intro?: boolean } = {}) {
   transitions(!!opts.intro)
 }
 
-/** [ LABEL ] wrappers around every .bk link */
 export function brackets(root: ParentNode = document) {
   $$('.bk:not(.bk-done)', root).forEach((a) => {
     a.classList.add('bk-done')
@@ -81,7 +78,6 @@ export function brackets(root: ParentNode = document) {
   })
 }
 
-/** Buttons with data-copy put their text on the clipboard */
 function copyButtons() {
   document.addEventListener('click', async (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-copy]')
@@ -98,7 +94,6 @@ function copyButtons() {
   })
 }
 
-/* ---------------- Cursor: bracket frame and a rolling label ---------------- */
 function cursor() {
   if (!fine) return
   const el = $('#cursor')
@@ -128,12 +123,10 @@ function cursor() {
   }
 }
 
-/* ---------------- Page transition: pink staircase ---------------- */
 const steps = () => $('#steps')
 
 function transitions(intro: boolean) {
   const s = steps()
-  // Pages open behind the staircase; it lifts away step by step.
   if (!intro) reveal()
   addEventListener('pageshow', (e) => { if (e.persisted) { s.classList.remove('cover'); s.classList.add('leave') } })
 
@@ -164,7 +157,7 @@ function transitions(intro: boolean) {
 export function reveal() {
   const s = steps()
   s.classList.remove('instant')
-  void s.offsetWidth // commit the covered state so the lift animates
+  void s.offsetWidth
   s.classList.remove('cover')
   s.classList.add('leave')
 }
@@ -181,16 +174,12 @@ export function go(href: string) {
   setTimeout(() => (location.href = href), 750)
 }
 
-/* ---------------- Helpers shared by pages ---------------- */
-
-/** Per-line wipe: --wp runs 0..1 on each line in turn */
 export function wipe(el: HTMLElement | null, p: number) {
   if (!el) return
   const lines = $$('.wipe', el)
   lines.forEach((l, i) => l.style.setProperty('--wp', String(clamp(p * (lines.length + 1) - i))))
 }
 
-/** Letter scramble for big titles */
 const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
 export function scramble(el: HTMLElement, text: string) {
   if (reduced) { el.textContent = text; return }

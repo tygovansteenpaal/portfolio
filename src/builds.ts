@@ -5,7 +5,6 @@ import { base, img, projects, stackItems } from './data'
 chrome('builds')
 document.body.dataset.cursor = 'drag'
 
-/* Tiles: every build logo, then the tech it was built with, repeated to fill the wall */
 type Tile = { html: string; href?: string; label: string }
 const unique: Tile[] = [
   ...projects.map((p) => ({ html: `<img src="${img(p.logo)}" alt="${p.name} logo" />`, href: `${base}project.html?p=${p.slug}`, label: p.name })),
@@ -17,7 +16,6 @@ const wall = $('#bd-wall')
 const tiles: HTMLElement[] = []
 for (let r = 0; r < ROWS; r++) {
   for (let c = 0; c < COLS; c++) {
-    // offset each row so the same logo never sits right below itself
     const t = unique[(c + r * 5) % unique.length]
     const a = document.createElement('a')
     a.className = 'tile'
@@ -31,10 +29,8 @@ for (let r = 0; r < ROWS; r++) {
   }
 }
 
-/* Intro: thin pink strips open up, then the wall appears */
 setTimeout(() => document.body.classList.add('open'), reduced ? 0 : 500)
 
-/* Drag or scroll the wall sideways; it sits on a curved surface */
 let ox = 0
 let oy = 0
 let vx = reduced ? 0 : -0.35
@@ -58,7 +54,6 @@ addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') vx -= 12
   if (e.key === 'ArrowLeft') vx += 12
 })
-// a click that ended a drag should not open a tile
 let moved = 0
 stage.addEventListener('pointerdown', () => (moved = 0))
 stage.addEventListener('pointermove', (e) => { if (dragging) moved += Math.abs(e.movementX) + Math.abs(e.movementY) })
@@ -77,13 +72,13 @@ function frame() {
   oy *= 0.94
   const px = fine ? (mouse.x / W - 0.5) * -30 : 0
   const py = fine ? (mouse.y / H - 0.5) * -20 : 0
-  const R = W * 1.35 // radius of the curve
+  const R = W * 1.35
   const Ry = H * 3.2
   for (const t of tiles) {
     const c = Number(t.dataset.c)
     const r = Number(t.dataset.r)
     let x = c * step + ox + px
-    x = ((((x + wallW / 2) % wallW) + wallW) % wallW) - wallW / 2 // wrap around
+    x = ((((x + wallW / 2) % wallW) + wallW) % wallW) - wallW / 2
     const y = (r - (ROWS - 1) / 2) * step + oy + py
     const ax = x / R
     const ay = y / Ry

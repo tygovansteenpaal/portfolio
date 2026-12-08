@@ -3,7 +3,6 @@ import { $, chrome, reduced, wipe } from './common'
 
 chrome('contact')
 
-/* The heading wipes in line by line once the page has opened */
 const h = $('#ct-h')
 const start = performance.now() + 700
 function frame(now: number) {

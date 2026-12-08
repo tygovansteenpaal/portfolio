@@ -7,7 +7,6 @@ chrome('home', { intro: true })
 const DURATION = 5000
 const projectUrl = (i: number) => `${base}project.html?p=${projects[i].slug}`
 
-/* ---------------- Content ---------------- */
 $('#plist').innerHTML = projects
   .map((p, i) => `<li><a href="${projectUrl(i)}" data-i="${i}" data-cursor="view"><span class="no">[${pad(i + 1)}]</span><span class="nm">${p.name}<i class="bar"></i></span></a></li>`)
   .join('')
@@ -16,7 +15,6 @@ $('#tlist').innerHTML = tools
   .join('')
 $('#stack-list').innerHTML = [...new Set(projects.flatMap((p) => p.stack))].map((s) => `<li>${s}</li>`).join('')
 
-/* ---------------- Intro ---------------- */
 const intro = $('#intro')
 const pct = $('#pct')
 const begin = () => {
@@ -24,7 +22,6 @@ const begin = () => {
   document.body.classList.add('ready')
   reveal()
 }
-/* The percentage follows the images that really load; the counter eases toward it */
 const preload = [...new Set([...projects.map((p) => p.image), 'stadium.webp', 'road.webp'])]
 let loaded = 0
 preload.forEach((f) => {
@@ -37,7 +34,6 @@ else {
   let n = 0
   const startAt = performance.now()
   const tick = () => {
-    // never faster than about 1.4s, so the intro has time to play
     const target = Math.min((loaded / preload.length) * 100, ((performance.now() - startAt) / 1400) * 100)
     n = Math.min(100, n + Math.max(0.6, (target - n) * 0.12))
     if (n > target) n = target
@@ -47,11 +43,9 @@ else {
     else { pct.textContent = '100%'; setTimeout(begin, 300) }
   }
   setTimeout(tick, 200)
-  // safety net for a slow network: never hold the intro longer than 8s
   setTimeout(() => { loaded = preload.length }, 8000)
 }
 
-/* ---------------- Hero: background slides + current panel ---------------- */
 const heroBg = $('#hero-bg')
 const slides = projects.map((p) => {
   const d = document.createElement('div')
@@ -85,7 +79,6 @@ function show(i: number) {
   $('#cur-stack').textContent = p.stack.join(', ')
   $('#cur-repo').textContent = p.repo.replace('https://github.com/', '')
   preview.href = projectUrl(i)
-  // The preview shows what comes next
   previewImg.src = img(projects[(i + 1) % projects.length].image)
   halftoneFlash()
   restart()
@@ -102,7 +95,6 @@ items.forEach((b) => {
 $('#prev').addEventListener('click', () => show(current - 1))
 $('#next').addEventListener('click', () => show(current + 1))
 
-/* Arrow keys switch project while the hero is in view, Enter opens it */
 addEventListener('keydown', (e) => {
   if (scrollY > innerHeight * 0.5) return
   if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); show(current + 1) }
@@ -110,7 +102,6 @@ addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && document.activeElement === document.body) go(projectUrl(current))
 })
 
-/* Halftone flash over the preview when it changes */
 const ht = $<HTMLCanvasElement>('#halftone')
 const hctx = ht.getContext('2d')!
 function halftoneFlash() {
@@ -136,7 +127,6 @@ function halftoneFlash() {
   step()
 }
 
-/* ---------------- Pinned stage ---------------- */
 const pin = $('#pin')
 const hero = $('#hero')
 const about = $('#about')
@@ -180,7 +170,6 @@ function frame() {
   }
   wipe($('#footer-h'), clamp((H - $('#contact').getBoundingClientRect().top) / (H * 0.7)))
 
-  // image following the cursor inside the about section
   const ar = about.getBoundingClientRect()
   const inside = fine && mouse.x > ar.left && mouse.x < ar.right && mouse.y > ar.top && mouse.y < ar.bottom
   fx += (mouse.x - ar.left - fx) * 0.1

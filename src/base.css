@@ -18,6 +18,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 img { display: block; max-width: 100%; }
 em { font-family: var(--serif); font-style: italic; font-weight: 400; text-transform: uppercase; letter-spacing: -.01em; }
 .has-cursor, .has-cursor a, .has-cursor button { cursor: none; }
+:focus-visible { outline: 2px solid var(--mint-hi); outline-offset: 3px; }
 .tag { display: inline-block; background: var(--white); color: var(--black); padding: 2px 6px 3px; font-size: 12px; font-weight: 700; }
 .tag.dark { background: var(--black); color: var(--white); }
 

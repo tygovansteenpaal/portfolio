@@ -44,6 +44,7 @@ export function chrome(page: Page, opts: { intro?: boolean } = {}) {
         <div class="nav-group">
           <button class="bk menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mnav"><span>Menu</span></button>
           <a class="bk" href="${links.github}" target="_blank" rel="noopener"><span>GitHub</span></a>
+          <a class="bk" href="${links.linkedin}" target="_blank" rel="noopener"><span>LinkedIn</span></a>
           <a class="bk${on('contact')}" href="${base}contact.html"><span>Contact</span></a>
         </div>
       </nav>
@@ -56,6 +57,7 @@ export function chrome(page: Page, opts: { intro?: boolean } = {}) {
       <a href="${base}about.html">About</a>
       <a href="${base}contact.html">Contact</a>
       <a href="${links.github}" target="_blank" rel="noopener">GitHub</a>
+      <a href="${links.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
     </nav>`,
   )
   const btn = $('#menu-btn')
@@ -115,6 +117,19 @@ function transitions(intro: boolean) {
   // Pages open behind the staircase; it lifts away step by step.
   if (!intro) reveal()
   addEventListener('pageshow', (e) => { if (e.persisted) { s.classList.remove('cover'); s.classList.add('leave') } })
+
+  const fetched = new Set<string>()
+  document.addEventListener('pointerover', (e) => {
+    const a = (e.target as HTMLElement).closest('a')
+    if (!a || a.target === '_blank') return
+    const url = new URL(a.href, location.href)
+    if (url.origin !== location.origin || fetched.has(url.pathname)) return
+    fetched.add(url.pathname)
+    const l = document.createElement('link')
+    l.rel = 'prefetch'
+    l.href = url.pathname
+    document.head.appendChild(l)
+  })
 
   document.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest('a')

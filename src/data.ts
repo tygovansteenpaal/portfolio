@@ -34,6 +34,6 @@ export const usedIn = (tech: string) => projects.filter((p) => p.stack.includes(
 
 export const links = {
   github: 'https://github.com/tygovansteenpaal',
-  linkedin: 'https://www.linkedin.com/in/tygo-van-steen-37715a3a9',
+  linkedin: 'https://www.linkedin.com/in/tygo-van-steenpaal-37715a3a9/',
   repo: `${gh}portfolio`,
 }

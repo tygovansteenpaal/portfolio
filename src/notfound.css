@@ -1,0 +1,7 @@
+.page-notfound { background: var(--pink); }
+.nf { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; gap: 18px; padding: 10px 10px 14px; overflow: hidden; }
+.nf > *:not(.lava) { position: relative; z-index: 1; }
+.nf-tag { font-size: 12px; }
+.nf-h { display: flex; flex-direction: column; font-size: clamp(90px, 17vw, 260px); line-height: .82; color: var(--mint-hi); }
+.nf-p { max-width: 320px; font-size: 18px; line-height: 1.05; letter-spacing: -.02em; }
+.nf-links { display: flex; gap: 22px; }

@@ -8,101 +8,82 @@
     <link rel="icon" href="/portfolio/images/logo.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <!-- Start lights -->
+    <!-- Loader: corner labels and a percentage counter -->
     <div class="loader" id="loader" aria-hidden="true">
-      <div class="lights">
-        <span></span><span></span><span></span><span></span><span></span>
-      </div>
-      <p class="loader-text" id="loader-text">Engines ready</p>
+      <span class="corner tl">[ Netherlands ]</span>
+      <span class="corner tr">Tygo van Steenpaal</span>
+      <span class="corner bl">Full-stack developer</span>
+      <span class="corner br">[ No. 27 ]</span>
+      <span class="pct" id="pct">0%</span>
     </div>
-
-    <canvas id="speedlines" aria-hidden="true"></canvas>
 
     <header class="top">
-      <a class="brand" href="#top"><img src="/portfolio/images/logo.jpg" alt="" />Tygo<b>27</b></a>
-      <nav>
-        <a href="#garage">Garage</a>
-        <a href="#season">Projects</a>
-        <a href="#pitstop">Contact</a>
-      </nav>
+      <a class="mark" href="#top">TYGO<sup>27</sup><br />VAN STEENPAAL</a>
+      <button class="br menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
     </header>
 
-    <!-- Speedometer HUD -->
-    <div class="hud" aria-hidden="true">
-      <svg viewBox="0 0 120 70">
-        <path class="arc-bg" d="M10 62 A50 50 0 0 1 110 62" />
-        <path class="arc" id="arc" d="M10 62 A50 50 0 0 1 110 62" />
-        <line class="needle" id="needle" x1="60" y1="62" x2="60" y2="20" />
-        <circle cx="60" cy="62" r="4" />
-      </svg>
-      <div class="readout"><b id="kmh">0</b><small>km/h</small></div>
-      <div class="lap"><span id="lap">LAP 1/5</span></div>
-    </div>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="#work" data-close><i>01</i>Work</a>
+      <a href="#about" data-close><i>02</i>About</a>
+      <a href="#toolbox" data-close><i>03</i>Toolbox</a>
+      <a href="#contact" data-close><i>04</i>Contact</a>
+    </nav>
 
     <main id="top">
-      <section class="hero">
-        <div class="hero-bg" style="background-image:url(/portfolio/images/stadium.jpg)"></div>
-        <div class="flares"><i></i><i></i><i></i></div>
-        <div class="hero-copy">
-          <p class="kicker">No. 27 · Full-stack developer · Netherlands</p>
-          <h1><span>Tygo van</span><span>Steenpaal</span></h1>
-          <p class="lead">I build games, web apps and tools.</p>
-          <a class="go" href="#season">See the season ↓</a>
+      <!-- Statement -->
+      <section class="statement">
+        <h1 data-split>I build games, web apps and tools. Every project gets <em>its own</em> track.</h1>
+        <span class="scroll-hint">[ Scroll ]</span>
+      </section>
+
+      <!-- Intro on pink gradient with tilted car card -->
+      <section class="intro" id="about">
+        <div class="intro-copy">
+          <p class="big reveal">Tygo van Steenpaal is a full-stack developer from the Netherlands, building games, web apps and tools.</p>
+          <p class="big reveal">Each concept site below uses a different stack, from Laravel to Three.js, and lives in its own repository on GitHub.</p>
+          <p class="small reveal">Off the clock: gym and gaming</p>
         </div>
-        <div class="checker"></div>
+        <figure class="tilt" id="tilt"><img src="/portfolio/images/stadium.jpg" alt="A red race car with number 27 under stadium lights" /></figure>
+        <div class="socials" id="socials"></div>
       </section>
 
-      <section class="road" id="road">
-        <div class="road-bg" style="background-image:url(/portfolio/images/road.jpg)"></div>
-        <h2 class="statement" data-split>Every project is a new track.</h2>
-      </section>
-
-      <section class="garage" id="garage">
-        <figure class="garage-img reveal"><img src="/portfolio/images/garage.jpg" alt="A red race car with number 27 on a lift in a workshop, a laptop with code on the bench" loading="lazy" /></figure>
-        <div class="garage-copy">
-          <p class="tag reveal">The garage</p>
-          <h2 class="reveal">Built in the workshop</h2>
-          <p class="reveal">Full-stack developer from the Netherlands. I build games, web apps and tools.</p>
-          <p class="tools-title reveal">In the toolbox</p>
-          <ul class="tools reveal" id="tools"></ul>
-          <p class="reveal small">Off the clock: gym and gaming.</p>
-        </div>
-      </section>
-
-      <section class="season" id="season">
-        <div class="season-sticky">
-          <div class="season-head">
-            <p class="tag">The season</p>
-            <h2>Six rounds, six stacks</h2>
+      <!-- Work list over a full-bleed car image -->
+      <section class="work" id="work">
+        <div class="work-bg"><img src="/portfolio/images/road.jpg" alt="" /></div>
+        <div class="work-inner">
+          <div class="list-block">
+            <h2 class="label">Recent work</h2>
+            <ol class="list" id="work-list"></ol>
           </div>
-          <div class="track" id="track"></div>
+          <div class="list-block" id="toolbox">
+            <h2 class="label">Toolbox</h2>
+            <ol class="list plain" id="tool-list"></ol>
+          </div>
         </div>
+        <div class="preview" id="preview" aria-hidden="true"><img alt="" /></div>
       </section>
 
-      <section class="pitstop" id="pitstop">
-        <div class="pit-bg" style="background-image:url(/portfolio/images/town.jpg)"></div>
-        <div class="pit-card reveal">
-          <p class="tag">Pit stop</p>
-          <h2>Let's talk</h2>
-          <p>Want to see the code or get in touch?</p>
-          <div class="pit-links" id="pit-links"></div>
-        </div>
+      <!-- Ribbon -->
+      <section class="ribbon" aria-hidden="true">
+        <div class="ribbon-track" id="ribbon"></div>
       </section>
 
-      <section class="finish">
-        <div class="finish-bg" style="background-image:url(/portfolio/images/night.jpg)"></div>
-        <div class="finish-copy">
-          <h2 data-split>See you on the next lap.</h2>
-        </div>
+      <!-- Contact -->
+      <section class="contact" id="contact">
+        <h2 data-split>Want to see the code or <em>get in touch?</em></h2>
+        <div class="contact-links" id="contact-links"></div>
       </section>
     </main>
 
     <footer>
-      <div class="flag"></div>
-      <p>Portfolio of Tygo van Steenpaal. The car, the number and every scene are original and generated with Higgsfield. Built with TypeScript and Vite.</p>
+      <span class="corner tl">[ Netherlands ]</span>
+      <span class="corner tr">Tygo van Steenpaal</span>
+      <span class="corner bl">The car, the number and the scenes are original, generated with Higgsfield</span>
+      <span class="corner br">[ TypeScript + Vite ]</span>
+      <div class="foot-word">TYGO<sup>27</sup></div>
     </footer>
 
     <script type="module" src="/src/main.ts"></script>

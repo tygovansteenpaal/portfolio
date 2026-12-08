@@ -3,178 +3,140 @@ import { img, links, projects, tools } from './data'
 
 const $ = <T extends Element>(sel: string) => document.querySelector(sel) as T
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+const pad = (n: number) => String(n).padStart(2, '0')
 
 /* ---------- Content ---------- */
-$('#tools').innerHTML = tools.map((t) => `<li>${t}</li>`).join('')
-
-$('#track').innerHTML = projects
+$('#work-list').innerHTML = projects
   .map(
     (p, i) => `
-  <article class="round">
-    <div class="round-img"><img src="${img(p.image)}" alt="${p.name}" loading="lazy" /></div>
-    <div class="round-body">
-      <p class="round-no">Round ${String(i + 1).padStart(2, '0')}</p>
-      <h3>${p.name}</h3>
-      <p>${p.what}</p>
-      <ul>${p.stack.map((s) => `<li>${s}</li>`).join('')}</ul>
-      <div class="round-links">
-        <a href="${p.live}" target="_blank" rel="noopener">Live ↗</a>
-        <a href="${p.repo}" target="_blank" rel="noopener">Code ↗</a>
-      </div>
-    </div>
-  </article>`,
+  <li>
+    <a href="${p.live}" target="_blank" rel="noopener" data-img="${img(p.image)}">
+      <span class="no">[${pad(i + 1)}]</span>
+      <span class="name">${p.name}</span>
+      <span class="meta">${p.stack.join(' · ')}</span>
+    </a>
+    <a class="code" href="${p.repo}" target="_blank" rel="noopener" aria-label="${p.name} code">[ Code ]</a>
+  </li>`,
   )
   .join('')
 
-$('#pit-links').innerHTML = `
-  <a href="${links.github}" target="_blank" rel="noopener">GitHub ↗</a>
-  <a href="${links.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a>
-  <a href="${links.repo}" target="_blank" rel="noopener">This site's code ↗</a>`
+$('#tool-list').innerHTML = tools
+  .map((t, i) => `<li><span><span class="no">[${pad(i + 1)}]</span><span class="name">${t}</span></span></li>`)
+  .join('')
 
-/* ---------- Split headings into words ---------- */
+const socialLinks = [
+  ['GitHub', links.github],
+  ['LinkedIn', links.linkedin],
+  ['This site', links.repo],
+]
+$('#socials').innerHTML = socialLinks
+  .map(([l, h]) => `<a class="br" href="${h}" target="_blank" rel="noopener">${l}</a>`)
+  .join('')
+$('#contact-links').innerHTML = socialLinks
+  .map(([l, h]) => `<a href="${h}" target="_blank" rel="noopener"><span>${l}</span><span>↗</span></a>`)
+  .join('')
+
+const words = projects.map((p) => p.name).concat(tools)
+$('#ribbon').innerHTML = Array(2)
+  .fill(words.map((w) => `<span>${w}</span><b>°</b>`).join(''))
+  .map((s) => `<div>${s}</div>`)
+  .join('')
+
+/* ---------- Split statements into words ---------- */
 document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
-  el.innerHTML = el.textContent!
-    .split(' ')
-    .map((w, i) => `<span class="w"><span style="transition-delay:${i * 70}ms">${w}</span></span>`)
-    .join(' ')
+  let i = 0
+  const wrap = (node: Node): string => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      return node.textContent!
+        .split(/(\s+)/)
+        .map((part) => (part.trim() ? `<span class="w"><span style="--d:${i++ * 45}ms">${part}</span></span>` : part))
+        .join('')
+    }
+    const e = node as HTMLElement
+    return `<${e.tagName.toLowerCase()}>${[...e.childNodes].map(wrap).join('')}</${e.tagName.toLowerCase()}>`
+  }
+  el.innerHTML = [...el.childNodes].map(wrap).join('')
 })
 
-/* ---------- Start lights ---------- */
+/* ---------- Loader ---------- */
 const loader = $<HTMLElement>('#loader')
-const lights = loader.querySelectorAll('span')
-const loaderText = $<HTMLElement>('#loader-text')
-document.body.classList.add('locked')
-const startRace = () => {
+const pct = $<HTMLElement>('#pct')
+const begin = () => {
   loader.classList.add('gone')
-  document.body.classList.remove('locked')
-  document.body.classList.add('started')
+  document.body.classList.add('ready')
 }
-if (reduced) startRace()
+if (reduced) begin()
 else {
-  lights.forEach((l, i) => setTimeout(() => l.classList.add('on'), 350 + i * 380))
-  setTimeout(() => {
-    loader.classList.add('green')
-    loaderText.textContent = 'Go'
-  }, 350 + 5 * 380 + 300)
-  setTimeout(startRace, 350 + 5 * 380 + 900)
+  let n = 0
+  const tick = () => {
+    n = Math.min(100, n + Math.ceil(Math.random() * 9))
+    pct.textContent = `${n}%`
+    if (n < 100) setTimeout(tick, 40 + Math.random() * 60)
+    else setTimeout(begin, 250)
+  }
+  tick()
 }
 
-/* ---------- Reveal on scroll ---------- */
+/* ---------- Menu ---------- */
+const menuBtn = $<HTMLButtonElement>('#menu-btn')
+const toggleMenu = (open = !document.body.classList.contains('menu-open')) => {
+  document.body.classList.toggle('menu-open', open)
+  menuBtn.setAttribute('aria-expanded', String(open))
+  menuBtn.textContent = open ? 'Close' : 'Menu'
+}
+menuBtn.addEventListener('click', () => toggleMenu())
+document.querySelectorAll('[data-close]').forEach((a) => a.addEventListener('click', () => toggleMenu(false)))
+addEventListener('keydown', (e) => e.key === 'Escape' && toggleMenu(false))
+
+/* ---------- Reveal ---------- */
 const io = new IntersectionObserver(
   (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add('in')),
-  { threshold: 0.2 },
+  { threshold: 0.25 },
 )
-document.querySelectorAll('.reveal, [data-split], .round').forEach((el) => io.observe(el))
+document.querySelectorAll('.reveal, [data-split], .list li').forEach((el) => io.observe(el))
 
-/* ---------- Speed lines + speedometer ---------- */
-const canvas = $<HTMLCanvasElement>('#speedlines')
-const ctx = canvas.getContext('2d')!
-let w = 0
-let h = 0
-const resize = () => {
-  w = canvas.width = innerWidth * devicePixelRatio
-  h = canvas.height = innerHeight * devicePixelRatio
-}
-resize()
-addEventListener('resize', resize)
-
-interface Line { x: number; y: number; len: number; speed: number }
-const lines: Line[] = Array.from({ length: 70 }, () => ({
-  x: Math.random(),
-  y: Math.random(),
-  len: 0.05 + Math.random() * 0.2,
-  speed: 0.4 + Math.random(),
-}))
-
-const needle = $<SVGLineElement>('#needle')
-const arc = $<SVGPathElement>('#arc')
-const arcLen = arc.getTotalLength()
-arc.style.strokeDasharray = `${arcLen}`
-const kmh = $<HTMLElement>('#kmh')
-const lap = $<HTMLElement>('#lap')
-const sections = ['.hero', '.road', '.garage', '.season', '.pitstop']
-
-let lastY = scrollY
-let velocity = 0
-let shown = 0
-
-function frame() {
-  const y = scrollY
-  const raw = Math.abs(y - lastY)
-  lastY = y
-  velocity += (Math.min(raw, 120) - velocity) * 0.12
-  const speed = Math.min(1, velocity / 70)
-  shown += (speed * 320 - shown) * 0.15
-
-  kmh.textContent = String(Math.round(shown))
-  needle.style.transform = `rotate(${-90 + (shown / 320) * 180}deg)`
-  arc.style.strokeDashoffset = `${arcLen * (1 - shown / 320)}`
-
-  ctx.clearRect(0, 0, w, h)
-  if (!reduced && speed > 0.04) {
-    ctx.lineCap = 'round'
-    for (const l of lines) {
-      l.x -= l.speed * speed * 0.04
-      if (l.x < -l.len) {
-        l.x = 1 + Math.random() * 0.2
-        l.y = Math.random()
-      }
-      ctx.strokeStyle = `rgba(255,${200 + Math.round(l.speed * 40)},170,${0.08 + speed * 0.35})`
-      ctx.lineWidth = devicePixelRatio * (1 + l.speed)
-      ctx.beginPath()
-      ctx.moveTo(l.x * w, l.y * h)
-      ctx.lineTo((l.x + l.len * (0.4 + speed)) * w, l.y * h)
-      ctx.stroke()
-    }
-  }
-
-  // Lap counter follows the section in view
-  let current = 1
-  sections.forEach((s, i) => {
-    const el = document.querySelector(s) as HTMLElement
-    if (el && el.getBoundingClientRect().top < innerHeight * 0.5) current = i + 1
+/* ---------- Hover preview that follows the cursor ---------- */
+const preview = $<HTMLElement>('#preview')
+const previewImg = preview.querySelector('img')!
+let px = 0
+let py = 0
+let tx = 0
+let ty = 0
+document.querySelectorAll<HTMLAnchorElement>('#work-list a[data-img]').forEach((a) => {
+  a.addEventListener('mouseenter', () => {
+    previewImg.src = a.dataset.img!
+    preview.classList.add('on')
   })
-  lap.textContent = `LAP ${current}/${sections.length}`
+  a.addEventListener('mouseleave', () => preview.classList.remove('on'))
+})
+addEventListener('mousemove', (e) => {
+  tx = e.clientX
+  ty = e.clientY
+})
 
-  parallax()
-  requestAnimationFrame(frame)
-}
-
-/* ---------- Parallax + horizontal season ---------- */
-const heroBg = $<HTMLElement>('.hero-bg')
-const roadBg = $<HTMLElement>('.road-bg')
-const pitBg = $<HTMLElement>('.pit-bg')
-const finishBg = $<HTMLElement>('.finish-bg')
-const season = $<HTMLElement>('#season')
-const track = $<HTMLElement>('#track')
-const wide = matchMedia('(min-width: 900px)')
-
-const sizeSeason = () => {
-  season.style.height = wide.matches ? `${track.scrollWidth - innerWidth + innerHeight * 1.2}px` : ''
-}
-sizeSeason()
-addEventListener('resize', sizeSeason)
-addEventListener('load', sizeSeason)
+/* ---------- Scroll driven bits ---------- */
+const tilt = $<HTMLElement>('#tilt')
+const intro = $<HTMLElement>('#about')
+const workBg = $<HTMLElement>('.work-bg')
+const work = $<HTMLElement>('#work')
+const ribbon = $<HTMLElement>('#ribbon')
 
 const progress = (el: HTMLElement) => {
   const r = el.getBoundingClientRect()
   return (innerHeight - r.top) / (innerHeight + r.height)
 }
 
-function parallax() {
-  if (reduced) return
-  const y = scrollY
-  heroBg.style.transform = `scale(${1.08 + y * 0.0002}) translateY(${y * 0.25}px)`
-  roadBg.style.transform = `translateX(${(progress(roadBg.parentElement!) - 0.5) * -8}%) scale(1.15)`
-  pitBg.style.transform = `translateY(${(progress(pitBg.parentElement!) - 0.5) * 12}%) scale(1.2)`
-  finishBg.style.transform = `translateY(${(progress(finishBg.parentElement!) - 0.5) * 10}%) scale(1.2)`
+function frame() {
+  px += (tx - px) * 0.14
+  py += (ty - py) * 0.14
+  preview.style.transform = `translate(${px}px, ${py}px) translate(-50%, -50%) rotate(${(tx - px) * 0.05 - 4}deg)`
 
-  if (wide.matches) {
-    const r = season.getBoundingClientRect()
-    const total = season.offsetHeight - innerHeight
-    const p = Math.min(1, Math.max(0, -r.top / total))
-    track.style.transform = `translateX(${-p * (track.scrollWidth - innerWidth + 80)}px)`
-  } else track.style.transform = ''
+  if (!reduced) {
+    const pi = progress(intro)
+    tilt.style.transform = `translate(-50%, ${(0.5 - pi) * 30}vh) rotate(${-8 + pi * 14}deg) scale(${0.85 + pi * 0.2})`
+    workBg.style.transform = `translateY(${(progress(work) - 0.5) * -10}%) scale(1.15)`
+    ribbon.style.transform = `translateX(${-scrollY * 0.25 % (ribbon.scrollWidth / 2)}px)`
+  }
+  requestAnimationFrame(frame)
 }
-
 requestAnimationFrame(frame)

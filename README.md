@@ -8,11 +8,11 @@ Portfolio of Tygo van Steenpaal, full-stack developer from the Netherlands, with
 
 ## Features
 
-- Start lights loader
-- Scroll-driven speedometer and lap counter
-- Speed lines that react to scroll speed
-- Pinned horizontal project track on desktop, a vertical list on mobile
-- Parallax scenes
+- Percentage loader with corner labels
+- Pink and mint statement with a word-by-word reveal
+- Tilted car card that turns as you scroll
+- Numbered project list with an image preview that follows the cursor
+- Scrolling ribbon and a full-screen menu
 
 The car, the number 27 and every scene are original and generated with Higgsfield.
 

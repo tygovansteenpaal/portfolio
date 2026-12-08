@@ -24,17 +24,31 @@ const begin = () => {
   document.body.classList.add('ready')
   reveal()
 }
+/* The percentage follows the images that really load; the counter eases toward it */
+const preload = [...new Set([...projects.map((p) => p.image), 'stadium.webp', 'road.webp'])]
+let loaded = 0
+preload.forEach((f) => {
+  const im = new Image()
+  im.onload = im.onerror = () => loaded++
+  im.src = img(f)
+})
 if (reduced) begin()
 else {
   let n = 0
+  const startAt = performance.now()
   const tick = () => {
-    n = Math.min(100, n + Math.ceil(Math.random() * 7))
-    pct.textContent = `${n}%`
+    // never faster than about 1.4s, so the intro has time to play
+    const target = Math.min((loaded / preload.length) * 100, ((performance.now() - startAt) / 1400) * 100)
+    n = Math.min(100, n + Math.max(0.6, (target - n) * 0.12))
+    if (n > target) n = target
+    pct.textContent = `${Math.round(n)}%`
     intro.style.setProperty('--p', String(n / 100))
-    if (n < 100) setTimeout(tick, 30 + Math.random() * 50)
-    else setTimeout(begin, 350)
+    if (n < 99.5) requestAnimationFrame(tick)
+    else { pct.textContent = '100%'; setTimeout(begin, 300) }
   }
-  setTimeout(tick, 250)
+  setTimeout(tick, 200)
+  // safety net for a slow network: never hold the intro longer than 8s
+  setTimeout(() => { loaded = preload.length }, 8000)
 }
 
 /* ---------------- Hero: background slides + current panel ---------------- */

@@ -2,7 +2,7 @@
 .intro { position: fixed; inset: 0; z-index: 310; background: var(--pink); display: grid; place-items: center; overflow: hidden; transition: opacity .35s .1s, visibility .35s .1s; --p: 0; }
 .intro.gone { opacity: 0; visibility: hidden; }
 .intro-words { display: flex; flex-direction: column; align-items: center; font-size: 15vw; font-weight: 800; line-height: .82; letter-spacing: -.05em; text-transform: uppercase; text-align: center; white-space: nowrap;
-  background: url(/images/stadium.jpg) center / cover; -webkit-background-clip: text; background-clip: text; color: transparent;
+  background: url(/images/stadium.webp) center / cover; -webkit-background-clip: text; background-clip: text; color: transparent;
   transform: scale(calc(2.4 - var(--p) * 1.55)); transition: transform .2s linear; }
 .intro-words em { font-weight: 400; letter-spacing: -.03em; }
 .corner { position: absolute; font-size: 12px; text-transform: uppercase; color: var(--white); }

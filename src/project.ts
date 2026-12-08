@@ -1,5 +1,5 @@
 import './project.css'
-import { $, $$, chrome, go, reduced, scramble } from './common'
+import { $, $$, chrome, go, pad, reduced, scramble } from './common'
 import { base, img, projects } from './data'
 
 chrome('project')
@@ -40,7 +40,13 @@ function show(i: number, first = false) {
   repo.href = p.repo
   repo.textContent = p.repo.replace('https://github.com/', '')
   $<HTMLAnchorElement>('#pj-live').href = p.live
-  $<HTMLAnchorElement>('#pj-hit').href = p.live
+  const hit = $<HTMLAnchorElement>('#pj-hit')
+  hit.href = p.live
+  // the cursor shows where you are in the set, like a timecode
+  hit.dataset.cursor = `${pad(i + 1)}/${pad(projects.length)} visit site`
+  if (hit.matches(':hover')) hit.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))
+  // load the neighbours so the next switch is instant
+  for (const k of [i + 1, i - 1]) new Image().src = img(projects[(k + projects.length) % projects.length].image)
   document.title = `${p.name} | Tygo van Steenpaal`
   history.replaceState(null, '', `?p=${p.slug}`)
   bar.classList.remove('run')
@@ -56,6 +62,17 @@ addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') show(cur + 1)
   if (e.key === 'ArrowLeft') show(cur - 1)
   if (e.key === 'Escape') go(`${base}work.html`)
+})
+
+/* Swipe on touch screens */
+let tx = 0
+let ty = 0
+const pj = $('#pj')
+pj.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY }, { passive: true })
+pj.addEventListener('touchend', (e) => {
+  const dx = e.changedTouches[0].clientX - tx
+  const dy = e.changedTouches[0].clientY - ty
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1))
 })
 
 show(cur, true)

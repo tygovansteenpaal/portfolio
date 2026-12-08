@@ -21,7 +21,7 @@ function show(i: number) {
   scramble($('#st-title'), t)
   pic.classList.remove('in')
   void pic.offsetWidth
-  pic.src = img(used[0]?.image ?? 'road.jpg')
+  pic.src = img(used[0]?.image ?? 'road.webp')
   pic.classList.add('in')
   const names = used.map((p) => p.name)
   const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0]

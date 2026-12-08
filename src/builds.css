@@ -11,7 +11,7 @@
 .bd-intro i:nth-child(even) { width: 100%; }
 .open .bd-intro i { height: 18vh; opacity: 0; }
 
-.bd-stage { position: absolute; inset: 0; perspective: 1100px; overflow: hidden; touch-action: pan-y; opacity: 0; transition: opacity .8s .9s; }
+.bd-stage { position: absolute; inset: 0; perspective: 1100px; overflow: hidden; touch-action: none; opacity: 0; transition: opacity .8s .9s; }
 .open .bd-stage { opacity: 1; }
 .bd-wall { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; }
 .tile { position: absolute; left: 0; top: 0; display: grid; place-items: center; overflow: hidden; isolation: isolate;

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Work | Tygo van Steenpaal</title>
+    <meta name="description" content="Projects by Tygo van Steenpaal: six concept sites, each with its own stack." />
+    <link rel="icon" href="/portfolio/images/logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+  </head>
+  <body class="page-work">
+    <main class="work" id="work">
+      <section class="work-head">
+        <h1 class="work-title display">My<br />work</h1>
+        <div class="work-bar">
+          <span>Projects</span>
+          <div class="views">
+            <button class="view-btn" data-view="gallery" data-cursor="gallery"><i class="ico grid"></i>Gallery View</button>
+            <button class="view-btn" data-view="full" data-cursor="full-screen"><i class="ico full"></i>Full-Screen</button>
+          </div>
+        </div>
+      </section>
+      <section class="gallery" id="gallery"></section>
+      <section class="work-end">
+        <a class="bk" href="/portfolio/builds.html"><span>All builds</span></a>
+        <a class="bk" href="/portfolio/stack.html"><span>Stack</span></a>
+      </section>
+    </main>
+
+    <section class="fullview" id="fullview" aria-label="Full-screen project viewer">
+      <div class="fv-slides" id="fv-slides"></div>
+      <a class="fv-title display" id="fv-title" data-cursor="open"></a>
+      <div class="fv-count"><i></i><span id="fv-count">01/06</span></div>
+      <div class="fv-views">
+        <button class="view-btn" data-view="gallery" data-cursor="gallery"><i class="ico grid"></i>Gallery</button>
+        <button class="view-btn on" data-view="full" data-cursor="full-screen"><i class="ico full"></i>Full-Screen</button>
+      </div>
+      <div class="fv-ticker"><div class="fv-track" id="fv-track"></div></div>
+    </section>
+    <script type="module" src="/src/work.ts"></script>
+  </body>
+</html>

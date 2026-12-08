@@ -1,0 +1,26 @@
+.page-stack { background: var(--white); color: var(--black); }
+.st { display: grid; grid-template-columns: 43% 1fr; gap: 2%; min-height: 100vh; padding: 0 10px; }
+.st-left { position: relative; display: flex; flex-direction: column; padding: 70px 0 60px; }
+.st-title { font-size: clamp(56px, 7.4vw, 108px); min-height: 2em; overflow-wrap: anywhere; }
+.st-list { margin-top: 30px; }
+.st-list .tag { margin-bottom: 4px; }
+.st-list ol { list-style: none; }
+.st-list button { display: flex; justify-content: space-between; width: 100%; padding: 2px 4px; font-size: 12px; transition: background .2s, color .2s; }
+.st-list button:hover, .st-list button.on { background: var(--black); color: var(--white); }
+.st-cta { position: absolute; left: 0; bottom: 10px; }
+.st-right { padding: 108px 0 40px; }
+.st-img { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #eee; }
+.st-img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); }
+.st-img img.in { animation: stIn .9s var(--ease); }
+@keyframes stIn { from { clip-path: inset(0 0 100% 0); transform: scale(1.08); } }
+.st-dot { display: block; width: 5px; height: 5px; background: var(--black); margin: 16px 0 6px; }
+.st-text { max-width: 560px; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.05; letter-spacing: -.02em; }
+.st-used { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; }
+
+@media (max-width: 899px) {
+  .st { grid-template-columns: 1fr; }
+  .st-left { padding: 64px 0 0; }
+  .st-title { font-size: 15vw; min-height: 0; }
+  .st-cta { position: static; align-self: flex-start; margin-top: 20px; }
+  .st-right { padding: 24px 0 40px; }
+}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tygo van Steenpaal | Portfolio</title>
+    <meta name="description" content="Portfolio of Tygo van Steenpaal, full-stack developer from the Netherlands." />
+    <link rel="icon" href="/portfolio/images/logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Start lights -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="lights">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p class="loader-text" id="loader-text">Engines ready</p>
+    </div>
+
+    <canvas id="speedlines" aria-hidden="true"></canvas>
+
+    <header class="top">
+      <a class="brand" href="#top"><img src="/portfolio/images/logo.jpg" alt="" />Tygo<b>27</b></a>
+      <nav>
+        <a href="#garage">Garage</a>
+        <a href="#season">Projects</a>
+        <a href="#pitstop">Contact</a>
+      </nav>
+    </header>
+
+    <!-- Speedometer HUD -->
+    <div class="hud" aria-hidden="true">
+      <svg viewBox="0 0 120 70">
+        <path class="arc-bg" d="M10 62 A50 50 0 0 1 110 62" />
+        <path class="arc" id="arc" d="M10 62 A50 50 0 0 1 110 62" />
+        <line class="needle" id="needle" x1="60" y1="62" x2="60" y2="20" />
+        <circle cx="60" cy="62" r="4" />
+      </svg>
+      <div class="readout"><b id="kmh">0</b><small>km/h</small></div>
+      <div class="lap"><span id="lap">LAP 1/5</span></div>
+    </div>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-bg" style="background-image:url(/portfolio/images/stadium.jpg)"></div>
+        <div class="flares"><i></i><i></i><i></i></div>
+        <div class="hero-copy">
+          <p class="kicker">No. 27 · Full-stack developer · Netherlands</p>
+          <h1><span>Tygo van</span><span>Steenpaal</span></h1>
+          <p class="lead">I build games, web apps and tools.</p>
+          <a class="go" href="#season">See the season ↓</a>
+        </div>
+        <div class="checker"></div>
+      </section>
+
+      <section class="road" id="road">
+        <div class="road-bg" style="background-image:url(/portfolio/images/road.jpg)"></div>
+        <h2 class="statement" data-split>Every project is a new track.</h2>
+      </section>
+
+      <section class="garage" id="garage">
+        <figure class="garage-img reveal"><img src="/portfolio/images/garage.jpg" alt="A red race car with number 27 on a lift in a workshop, a laptop with code on the bench" loading="lazy" /></figure>
+        <div class="garage-copy">
+          <p class="tag reveal">The garage</p>
+          <h2 class="reveal">Built in the workshop</h2>
+          <p class="reveal">Full-stack developer from the Netherlands. I build games, web apps and tools.</p>
+          <p class="tools-title reveal">In the toolbox</p>
+          <ul class="tools reveal" id="tools"></ul>
+          <p class="reveal small">Off the clock: gym and gaming.</p>
+        </div>
+      </section>
+
+      <section class="season" id="season">
+        <div class="season-sticky">
+          <div class="season-head">
+            <p class="tag">The season</p>
+            <h2>Six rounds, six stacks</h2>
+          </div>
+          <div class="track" id="track"></div>
+        </div>
+      </section>
+
+      <section class="pitstop" id="pitstop">
+        <div class="pit-bg" style="background-image:url(/portfolio/images/town.jpg)"></div>
+        <div class="pit-card reveal">
+          <p class="tag">Pit stop</p>
+          <h2>Let's talk</h2>
+          <p>Want to see the code or get in touch?</p>
+          <div class="pit-links" id="pit-links"></div>
+        </div>
+      </section>
+
+      <section class="finish">
+        <div class="finish-bg" style="background-image:url(/portfolio/images/night.jpg)"></div>
+        <div class="finish-copy">
+          <h2 data-split>See you on the next lap.</h2>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="flag"></div>
+      <p>Portfolio of Tygo van Steenpaal. The car, the number and every scene are original and generated with Higgsfield. Built with TypeScript and Vite.</p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

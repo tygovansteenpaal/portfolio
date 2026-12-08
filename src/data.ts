@@ -33,6 +33,7 @@ export const stackItems = [...new Set([...projects.flatMap((p) => p.stack), ...t
 export const usedIn = (tech: string) => projects.filter((p) => p.stack.includes(tech))
 
 export const links = {
+  email: 'tygovansteenpaalwerk@gmail.com',
   github: 'https://github.com/tygovansteenpaal',
   linkedin: 'https://www.linkedin.com/in/tygo-van-steenpaal-37715a3a9/',
   repo: `${gh}portfolio`,

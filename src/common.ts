@@ -56,6 +56,7 @@ export function chrome(page: Page, opts: { intro?: boolean } = {}) {
       <a href="${base}builds.html">Builds</a>
       <a href="${base}about.html">About</a>
       <a href="${base}contact.html">Contact</a>
+      <a href="mailto:${links.email}">Email</a>
       <a href="${links.github}" target="_blank" rel="noopener">GitHub</a>
       <a href="${links.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
     </nav>`,
@@ -66,6 +67,7 @@ export function chrome(page: Page, opts: { intro?: boolean } = {}) {
     btn.setAttribute('aria-expanded', String(open))
   })
   brackets()
+  copyButtons()
   cursor()
   transitions(!!opts.intro)
 }
@@ -76,6 +78,23 @@ export function brackets(root: ParentNode = document) {
     a.classList.add('bk-done')
     a.insertAdjacentHTML('afterbegin', '<i>[</i>')
     a.insertAdjacentHTML('beforeend', '<i>]</i>')
+  })
+}
+
+/** Buttons with data-copy put their text on the clipboard */
+function copyButtons() {
+  document.addEventListener('click', async (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-copy]')
+    if (!b) return
+    const label = b.textContent
+    try {
+      await navigator.clipboard.writeText(b.dataset.copy!)
+      b.textContent = 'Copied'
+    } catch {
+      b.textContent = 'Press ctrl+c'
+    }
+    b.classList.add('done')
+    setTimeout(() => { b.textContent = label; b.classList.remove('done') }, 1600)
   })
 }
 

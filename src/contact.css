@@ -19,9 +19,15 @@
 .ct-list a { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.18); text-transform: uppercase; font-size: 12px; }
 .ct-list a span:first-child { opacity: .55; }
 .ct-list a:hover span:last-child { color: var(--mint-hi); }
-.ct-list .ct-bar { display: block; margin-top: 8px; padding: 2px 4px; background: var(--white); color: var(--black); border: 0; text-transform: none; transition: background .25s; }
+.ct-list .ct-bar { display: block; margin-top: 4px; padding: 2px 4px; background: var(--white); color: var(--black); border: 0; text-transform: none; transition: background .25s; }
 .ct-list .ct-bar + .ct-bar { margin-top: 4px; }
 .ct-list .ct-bar:hover { background: var(--mint); }
+.ct-mail { display: flex; gap: 4px; margin-top: 8px; }
+.ct-mail .ct-bar { flex: 1; margin-top: 0; }
+.copy { padding: 2px 10px; background: var(--black); color: var(--white); font-size: 12px; text-transform: uppercase; transition: background .25s, color .25s; }
+.copy:hover, .copy.done { background: var(--mint-hi); color: var(--black); }
+.ct-h a { display: block; transition: color .3s; }
+.ct-h a:hover { color: var(--white); }
 
 .ct-h { grid-column: 1 / -1; grid-row: 3; align-self: end; justify-self: end; text-align: right; padding-bottom: 8px; font-size: clamp(52px, 6.6vw, 96px); line-height: .88; color: var(--mint-hi); }
 .ct-h .wipe { display: flex; justify-content: flex-end; }

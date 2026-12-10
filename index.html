@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Tygo van Steenpaal | Portfolio</title>
     <meta name="description" content="Portfolio of Tygo van Steenpaal, full-stack developer from the Netherlands." />
-    <meta name="theme-color" content="#ff0080" />
+    <meta name="theme-color" content="#0c0006" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Tygo van Steenpaal | Portfolio" />
     <meta property="og:description" content="Portfolio of Tygo van Steenpaal, full-stack developer from the Netherlands." />
@@ -18,131 +18,20 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Tygo van Steenpaal", "jobTitle": "Full-stack developer", "url": "https://tygovansteenpaal.github.io/portfolio/", "email": "mailto:tygovansteenpaalwerk@gmail.com", "address": {"@type": "PostalAddress", "addressCountry": "NL"}, "sameAs": ["https://github.com/tygovansteenpaal", "https://www.linkedin.com/in/tygo-van-steenpaal-37715a3a9/"], "knowsAbout": ["TypeScript", "JavaScript", "PHP", "C++", "Python", "Three.js", "Tailwind", "React", "Vue", "Svelte", "Laravel"]}</script>
   </head>
-  <body>
-    <div class="intro" id="intro" aria-hidden="true">
-      <div class="intro-words" id="intro-words">
-        <span>Full-stack</span>
-        <span>building <em>your</em></span>
-        <span>ideas</span>
-      </div>
-      <span class="corner tl">[ Netherlands ]</span>
-      <span class="corner brc" id="pct">0%</span>
-    </div>
-
-    <main id="top">
-      <div class="pin" id="pin">
-        <div class="stage" id="stage">
-          <section class="hero" id="hero">
-            <div class="hero-bg" id="hero-bg"></div>
-            <div class="hero-side">
-              <div class="lists">
-                <div class="list-wrap">
-                  <div class="tag">recent projects</div>
-                  <ol class="plist" id="plist"></ol>
-                </div>
-                <div class="list-wrap">
-                  <div class="tag">toolbox</div>
-                  <ol class="plist tools" id="tlist"></ol>
-                </div>
-              </div>
-              <div class="current" id="current">
-                <div class="current-left">
-                  <div class="info">
-                    <p><span class="dim">[ Stack ]</span><b id="cur-stack"></b></p>
-                    <p><span class="dim">[ Repository ]</span><b id="cur-repo"></b></p>
-                  </div>
-                  <div class="pnav">
-                    <button id="prev" data-cursor="back">Back</button>
-                    <button id="next" data-cursor="next">Next</button>
-                  </div>
-                </div>
-                <div class="current-right">
-                  <h4 class="cur-title" id="cur-title"></h4>
-                  <a class="preview" id="preview" data-cursor="view">
-                    <img id="preview-img" alt="" />
-                    <canvas id="halftone"></canvas>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section class="about" id="about">
-            <div class="lava" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="about-follow" id="about-follow" aria-hidden="true"><img src="/portfolio/images/stadium.webp" alt="" /></div>
-            <p class="about-p">
-              <span class="ln">Tygo van Steenpaal is a full-stack developer from the Netherlands.</span>
-              <span class="ln">He builds games, web apps and tools, and gives every concept its own stack, from Laravel and Vue to Svelte and Three.js.</span>
-              <span class="ln small">Off the clock: gym and gaming</span>
-            </p>
-            <div class="about-links" id="about-links">
-              <span class="fill"></span>
-              <a class="bk" href="https://github.com/tygovansteenpaal" target="_blank" rel="noopener"><span>GitHub</span></a>
-              <a class="bk" href="https://www.linkedin.com/in/tygo-van-steenpaal-37715a3a9/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
-              <a class="bk" href="https://github.com/tygovansteenpaal/portfolio" target="_blank" rel="noopener"><span>This site</span></a>
-            </div>
-            <h2 class="about-h display" id="about-h">
-              <span class="wipe"><span><b>®</b>Full-stack developer</span></span>
-              <span class="wipe"><span>building games, web</span></span>
-              <span class="wipe"><span>apps and <em>tools</em> in the</span></span>
-              <span class="wipe"><span>Netherlands</span></span>
-            </h2>
-            <div class="about-end">
-              <a class="bk" href="/portfolio/about.html"><span>About</span></a>
-              <p>No. 27, one lap at a time. Every concept gets its own stack.</p>
-            </div>
-          </section>
-
-          <section class="stack" id="stack">
-            <div class="stack-bg"><img src="/portfolio/images/road.webp" alt="" /></div>
-            <div class="stack-top">
-              <p class="stack-note">Six concept sites.<br />Six stacks.<br />One developer.</p>
-              <h2 class="stack-h display" id="stack-h">
-                <span class="wipe"><span><em>Every</em> project gets</span></span>
-                <span class="wipe"><span>its own stack</span></span>
-                <span class="wipe"><span>and its own <em>track</em></span></span>
-              </h2>
-            </div>
-            <div class="stack-bottom">
-              <div class="big-num">6 projects</div>
-              <div class="big-num">7 languages &amp; tools</div>
-              <ul class="stack-list" id="stack-list"></ul>
-            </div>
-            <a class="bk stack-cta" href="/portfolio/stack.html"><span>Full stack</span></a>
-          </section>
-        </div>
-      </div>
-
-      <footer class="footer" id="contact">
-        <div class="footer-media"><img src="/portfolio/images/stadium.webp" alt="A red race car with number 27 under stadium lights" /></div>
-        <div class="footer-info">
-          <h3 class="footer-h display" id="footer-h">
-            <span class="wipe"><span>Got a project?</span></span>
-            <span class="wipe"><span>Let's build it.</span></span>
-            <span class="wipe"><span>Say <em>hello</em></span></span>
-          </h3>
-          <div class="footer-rows">
-            <div class="row head"><span>Based in</span><span>Netherlands</span></div>
-            <a class="row" href="mailto:tygovansteenpaalwerk@gmail.com"><span>Email</span><span>tygovansteenpaalwerk@gmail.com</span></a>
-            <a class="row" href="https://github.com/tygovansteenpaal" target="_blank" rel="noopener"><span>GitHub</span><span>github.com/tygovansteenpaal</span></a>
-            <a class="row" href="https://www.linkedin.com/in/tygo-van-steenpaal-37715a3a9/" target="_blank" rel="noopener"><span>LinkedIn</span><span>Tygo van Steenpaal</span></a>
-            <a class="row" href="/portfolio/contact.html"><span>Contact</span><span>All links</span></a>
-          </div>
-          <div class="footer-small">
-            <span>The car, the number and the scenes are original, generated with Higgsfield</span>
-            <span>© Tygo van Steenpaal</span>
-          </div>
-        </div>
-        <a class="say-hi" href="mailto:tygovansteenpaalwerk@gmail.com" data-cursor="email">
-          <img src="/portfolio/images/logo.webp" alt="" />
-          <div>
-            <h4>Open for a chat</h4>
-            <span>tygovansteenpaalwerk@gmail.com</span>
-          </div>
-        </a>
-      </footer>
+  <body class="page-home">
+    <main class="bd">
+      <h1 class="sr-only">Tygo van Steenpaal, full-stack developer from the Netherlands</h1>
+      <nav class="sr-only" aria-label="Pages">
+        <a href="/portfolio/work.html">Work</a>
+        <a href="/portfolio/stack.html">Stack</a>
+        <a href="/portfolio/about.html">About</a>
+        <a href="/portfolio/contact.html">Contact</a>
+      </nav>
+      <span class="bd-pct" id="bd-pct" aria-hidden="true">0%</span>
+      <div class="bd-stage" id="bd-stage"><div class="bd-wall" id="bd-wall"></div></div>
+      <span class="bd-hud bl">Drag, scroll or use the arrow keys</span>
+      <span class="bd-hud br">[ 6 builds ]</span>
     </main>
-
     <script type="module" src="/src/home.ts"></script>
   </body>
 </html>

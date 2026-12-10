@@ -1,4 +1,4 @@
-.page-contact { background: var(--pink); }
+.page-contact { background: var(--wine); }
 .ct { position: relative; min-height: 100vh; overflow: hidden; display: grid; grid-template-columns: 50.7% 1fr; grid-template-rows: 30vh auto 1fr; padding: 0 10px; }
 .ct .lava { z-index: 0; }
 .ct > *:not(.lava) { position: relative; z-index: 1; }
@@ -19,13 +19,13 @@
 .ct-list a { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.18); text-transform: uppercase; font-size: 12px; }
 .ct-list a span:first-child { opacity: .55; }
 .ct-list a:hover span:last-child { color: var(--mint-hi); }
-.ct-list .ct-bar { display: block; margin-top: 4px; padding: 2px 4px; background: var(--white); color: var(--black); border: 0; text-transform: none; transition: background .25s; }
+.ct-list .ct-bar { display: block; margin-top: 4px; padding: 2px 4px; background: var(--pink); color: var(--black); border: 0; text-transform: none; transition: background .25s; }
 .ct-list .ct-bar + .ct-bar { margin-top: 4px; }
-.ct-list .ct-bar:hover { background: var(--mint); }
+.ct-list .ct-bar:hover { background: var(--white); }
 .ct-mail { display: flex; gap: 4px; margin-top: 8px; }
 .ct-mail .ct-bar { flex: 1; margin-top: 0; }
 .copy { padding: 2px 10px; background: var(--black); color: var(--white); font-size: 12px; text-transform: uppercase; transition: background .25s, color .25s; }
-.copy:hover, .copy.done { background: var(--mint-hi); color: var(--black); }
+.copy:hover, .copy.done { background: var(--white); color: var(--black); }
 .ct-h a { display: block; transition: color .3s; }
 .ct-h a:hover { color: var(--white); }
 

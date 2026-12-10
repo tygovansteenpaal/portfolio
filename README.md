@@ -1,6 +1,6 @@
 # Portfolio
 
-Portfolio of Tygo van Steenpaal, full-stack developer from the Netherlands, with a racing theme.
+Portfolio of Tygo van Steenpaal, full-stack developer from the Netherlands, built around a curved 3D wall of tiles.
 
 **Live:** https://tygovansteenpaal.github.io/portfolio/
 
@@ -8,14 +8,13 @@ Portfolio of Tygo van Steenpaal, full-stack developer from the Netherlands, with
 
 ## Pages
 
-- **Home:** intro with the words filled by the image, a pink staircase transition, a hero with numbered project lists, progress bars and a preview panel (arrow keys work), then a pinned scroll where the about and stack panels slide in
+- **Home:** a curved 3D wall of tiles you can drag, scroll or move with the arrow keys. The tiles in the middle lead to every page, the rest open a project or a technology
 - **Work:** gallery view with cards that swing in on scroll, and a full-screen view with a ticker (scroll, arrow keys or swipe)
 - **Project:** full-screen project view with stack, repository, live link and a thumbnail strip
 - **Stack:** every language and framework, with the projects that use it
-- **Builds:** a curved wall of project logos and tech that you can drag
 - **About** and **Contact**
 
-Every page shares the bracket navigation, the custom cursor and the staircase page transition.
+Every page uses the same wine and pink tile style, the bracket navigation, the custom cursor and a tiled page transition.
 
 The car, the number 27 and every scene are original and generated with Higgsfield.
 

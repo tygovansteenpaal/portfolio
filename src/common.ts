@@ -9,7 +9,7 @@ export const pad = (n: number) => String(n).padStart(2, '0')
 export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 
-export type Page = 'home' | 'work' | 'project' | 'stack' | 'builds' | 'about' | 'contact'
+export type Page = 'home' | 'work' | 'project' | 'stack' | 'about' | 'contact'
 
 export const mouse = { x: innerWidth / 2, y: innerHeight / 2 }
 addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY })
@@ -36,7 +36,6 @@ export function chrome(page: Page, opts: { intro?: boolean } = {}) {
             </div>
           </div>
           <a class="bk${on('stack')}" href="${base}stack.html"><span>Stack</span></a>
-          <a class="bk${on('builds')}" href="${base}builds.html"><span>Builds</span></a>
           <a class="bk${on('about')}" href="${base}about.html"><span>About</span></a>
         </div>
         <div class="nav-group">
@@ -48,10 +47,9 @@ export function chrome(page: Page, opts: { intro?: boolean } = {}) {
       </nav>
     </header>
     <nav class="mnav" id="mnav" aria-label="Mobile">
-      <a href="${base}">Home</a>
+      <a href="${base}">The wall</a>
       <a href="${base}work.html">Work</a>
       <a href="${base}stack.html">Stack</a>
-      <a href="${base}builds.html">Builds</a>
       <a href="${base}about.html">About</a>
       <a href="${base}contact.html">Contact</a>
       <a href="mailto:${links.email}">Email</a>

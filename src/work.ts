@@ -10,7 +10,7 @@ $('#gallery').innerHTML = projects
   .map(
     (p, i) => `
     <a class="card${i === 0 ? ' feat' : ''}" href="${url(i)}" data-cursor="view">
-      <div class="card-img"><img src="${img(p.image)}" alt="${p.name}" loading="${i < 3 ? 'eager' : 'lazy'}" /></div>
+      <div class="card-img tint"><img src="${img(p.image)}" alt="${p.name}" loading="${i < 3 ? 'eager' : 'lazy'}" /></div>
       <h3 class="card-title">${p.name}</h3>
       <span class="card-meta">[${pad(i + 1)}] ${p.stack.join(', ')}</span>
     </a>`,

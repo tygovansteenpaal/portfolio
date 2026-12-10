@@ -1,184 +1,185 @@
 import './home.css'
-import { $, $$, chrome, clamp, fine, go, mouse, pad, reduced, reveal, scramble, wipe } from './common'
-import { base, img, projects, tools } from './data'
+import { $, chrome, fine, mouse, pad, reduced, reveal } from './common'
+import { base, img, links, projects, stackItems } from './data'
 
 chrome('home', { intro: true })
+document.body.dataset.cursor = 'drag'
 
-const DURATION = 5000
-const projectUrl = (i: number) => `${base}project.html?p=${projects[i].slug}`
+type Tile = { kind: string; html: string; href?: string; label: string; ext?: boolean }
 
-$('#plist').innerHTML = projects
-  .map((p, i) => `<li><a href="${projectUrl(i)}" data-i="${i}" data-cursor="view"><span class="no">[${pad(i + 1)}]</span><span class="nm">${p.name}<i class="bar"></i></span></a></li>`)
-  .join('')
-$('#tlist').innerHTML = tools
-  .map((t, i) => `<li><a href="${base}stack.html?t=${encodeURIComponent(t)}" data-cursor="stack"><span class="no">[${pad(i + 1)}]</span><span class="nm">${t}<i class="bar"></i></span></a></li>`)
-  .join('')
-$('#stack-list').innerHTML = [...new Set(projects.flatMap((p) => p.stack))].map((s) => `<li>${s}</li>`).join('')
-
-const intro = $('#intro')
-const pct = $('#pct')
-const begin = () => {
-  intro.classList.add('gone')
-  document.body.classList.add('ready')
-  reveal()
-}
-const preload = [...new Set([...projects.map((p) => p.image), 'stadium.webp', 'road.webp'])]
-let loaded = 0
-preload.forEach((f) => {
-  const im = new Image()
-  im.onload = im.onerror = () => loaded++
-  im.src = img(f)
+const nav = (n: number, name: string, href: string): Tile => ({
+  kind: 'nav', href, label: name.toLowerCase(),
+  html: `<small>[${pad(n)}]</small><b>${name}</b><i>Enter &rarr;</i>`,
 })
+const out = (name: string, sub: string, href: string): Tile => ({
+  kind: 'out', href, label: name.toLowerCase(), ext: !href.startsWith('mailto'),
+  html: `<b>${name}</b><small>${sub}</small><i>&#8599;</i>`,
+})
+const anchors: Record<string, Tile> = {
+  me: { kind: 'me', label: 'about', href: `${base}about.html`, html: `<b>Tygo<sup>27</sup><br />van Steenpaal</b><small>Full-stack developer<br />from the Netherlands</small>` },
+  work: nav(1, 'Work', `${base}work.html`),
+  stack: nav(2, 'Stack', `${base}stack.html`),
+  about: nav(3, 'About', `${base}about.html`),
+  contact: nav(4, 'Contact', `${base}contact.html`),
+  email: out('Email', links.email, `mailto:${links.email}`),
+  github: out('GitHub', 'tygovansteenpaal', links.github),
+  linkedin: out('LinkedIn', 'Tygo van Steenpaal', links.linkedin),
+  latest: { kind: 'shot', label: projects[0].name, href: `${base}project.html?p=${projects[0].slug}`, html: `<img src="${img(projects[0].image)}" alt="" /><b>${projects[0].name}</b>` },
+}
+
+const pool: Tile[] = [
+  ...projects.map((p) => ({ kind: 'logo', html: `<img src="${img(p.logo)}" alt="${p.name} logo" />`, href: `${base}project.html?p=${p.slug}`, label: p.name })),
+  ...projects.map((p) => ({ kind: 'shot', html: `<img src="${img(p.image)}" alt="" /><b>${p.name}</b>`, href: `${base}project.html?p=${p.slug}`, label: p.name })),
+  ...stackItems.map((t) => ({ kind: 'tech', html: `<span>${t}</span>`, href: `${base}stack.html?t=${encodeURIComponent(t)}`, label: t })),
+]
+
+const COLS = 16
+const ROWS = 7
+const MID = 3
+const layout: Record<string, string> = {
+  '0,0': 'me', '1,0': 'work', '-1,0': 'about', '0,-1': 'stack', '0,1': 'contact',
+  '1,-1': 'email', '-1,1': 'github', '1,1': 'linkedin', '-1,-1': 'latest',
+}
+
+function tileAt(c: number, r: number): Tile {
+  for (const c0 of [0, 8]) {
+    let dc = c - c0
+    if (dc > COLS / 2) dc -= COLS
+    const key = layout[`${dc},${r - MID}`]
+    if (key) return anchors[key]
+  }
+  return pool[(c * 5 + r * 11) % pool.length]
+}
+
+const wall = $('#bd-wall')
+const tiles: HTMLElement[] = []
+const seen = new Set<string>()
+for (let r = 0; r < ROWS; r++) {
+  for (let c = 0; c < COLS; c++) {
+    const t = tileAt(c, r)
+    const a = document.createElement('a')
+    a.className = `tile ${t.kind}`
+    if (t.href) a.href = t.href
+    if (t.ext) { a.target = '_blank'; a.rel = 'noopener' }
+    a.dataset.cursor = t.label
+    a.innerHTML = t.html
+    a.dataset.c = String(c)
+    a.dataset.r = String(r)
+    const key = t.kind + t.label
+    if (seen.has(key)) { a.tabIndex = -1; a.setAttribute('aria-hidden', 'true') }
+    seen.add(key)
+    wall.appendChild(a)
+    tiles.push(a)
+  }
+}
+
+/* Intro: count up while the images load, then open the wall */
+const pct = $('#bd-pct')
+const files = [...new Set([...projects.map((p) => p.image), ...projects.map((p) => p.logo)])]
+let loaded = 0
+files.forEach((f) => { const im = new Image(); im.onload = im.onerror = () => loaded++; im.src = img(f) })
+const begin = () => { reveal(); document.body.classList.add('open') }
 if (reduced) begin()
 else {
   let n = 0
-  const startAt = performance.now()
+  const t0 = performance.now()
   const tick = () => {
-    const target = Math.min((loaded / preload.length) * 100, ((performance.now() - startAt) / 1400) * 100)
-    n = Math.min(100, n + Math.max(0.6, (target - n) * 0.12))
-    if (n > target) n = target
+    const target = Math.min((loaded / files.length) * 100, ((performance.now() - t0) / 1100) * 100)
+    n = Math.min(target, n + Math.max(0.8, (target - n) * 0.15))
     pct.textContent = `${Math.round(n)}%`
-    intro.style.setProperty('--p', String(n / 100))
     if (n < 99.5) requestAnimationFrame(tick)
-    else { pct.textContent = '100%'; setTimeout(begin, 300) }
+    else { pct.textContent = '100%'; setTimeout(begin, 250) }
   }
-  setTimeout(tick, 200)
-  setTimeout(() => { loaded = preload.length }, 8000)
+  requestAnimationFrame(tick)
+  setTimeout(() => (loaded = files.length), 7000)
 }
 
-const heroBg = $('#hero-bg')
-const slides = projects.map((p) => {
-  const d = document.createElement('div')
-  d.className = 'slide'
-  d.style.backgroundImage = `url(${img(p.image)})`
-  heroBg.appendChild(d)
-  return d
+/* Motion: drag, wheel, keys */
+const drift = reduced ? 0 : -0.3
+let ox = 0
+let oy = 0
+let vx = drift
+let vy = 0
+let dragging = false
+let lastX = 0
+let lastY = 0
+let moved = 0
+const stage = $('#bd-stage')
+stage.addEventListener('pointerdown', (e) => {
+  dragging = true; moved = 0; lastX = e.clientX; lastY = e.clientY
 })
-const items = $$<HTMLAnchorElement>('#plist a')
-const preview = $<HTMLAnchorElement>('#preview')
-const previewImg = $<HTMLImageElement>('#preview-img')
-let current = -1
-let timer = 0
-
-function show(i: number) {
-  i = (i + projects.length) % projects.length
-  if (i === current) return
-  const prev = current
-  current = i
-  const p = projects[i]
-  slides.forEach((s, k) => {
-    s.classList.remove('on', 'off')
-    if (k === i) { void s.offsetWidth; s.classList.add('on') }
-    if (k === prev) s.classList.add('off')
-  })
-  items.forEach((b, k) => {
-    b.classList.remove('active')
-    if (k === i) { void b.offsetWidth; b.classList.add('active') }
-  })
-  scramble($('#cur-title'), p.name)
-  $('#cur-stack').textContent = p.stack.join(', ')
-  $('#cur-repo').textContent = p.repo.replace('https://github.com/', '')
-  preview.href = projectUrl(i)
-  previewImg.src = img(projects[(i + 1) % projects.length].image)
-  halftoneFlash()
-  restart()
-}
-function restart() {
-  clearTimeout(timer)
-  if (!reduced) timer = window.setTimeout(() => show(current + 1), DURATION)
-}
-document.documentElement.style.setProperty('--dur', `${DURATION}ms`)
-items.forEach((b) => {
-  b.addEventListener('mouseenter', () => show(Number(b.dataset.i)))
-  b.addEventListener('focus', () => show(Number(b.dataset.i)))
+addEventListener('pointermove', (e) => {
+  if (!dragging) return
+  const dx = e.clientX - lastX
+  const dy = e.clientY - lastY
+  moved += Math.abs(dx) + Math.abs(dy)
+  if (moved > 6 && !stage.hasPointerCapture(e.pointerId)) stage.setPointerCapture(e.pointerId)
+  vx = dx
+  vy = dy * 0.7
+  lastX = e.clientX
+  lastY = e.clientY
 })
-$('#prev').addEventListener('click', () => show(current - 1))
-$('#next').addEventListener('click', () => show(current + 1))
-
+const stop = () => { dragging = false }
+addEventListener('pointerup', stop)
+addEventListener('pointercancel', stop)
+wall.addEventListener('click', (e) => { if (moved > 6) { e.preventDefault(); e.stopImmediatePropagation() } }, true)
+addEventListener('wheel', (e) => { vx -= (e.deltaY + e.deltaX) * 0.08 }, { passive: true })
 addEventListener('keydown', (e) => {
-  if (scrollY > innerHeight * 0.5) return
-  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); show(current + 1) }
-  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); show(current - 1) }
-  if (e.key === 'Enter' && document.activeElement === document.body) go(projectUrl(current))
+  if (e.key === 'ArrowRight') vx -= 14
+  if (e.key === 'ArrowLeft') vx += 14
+  if (e.key === 'ArrowDown') vy -= 10
+  if (e.key === 'ArrowUp') vy += 10
 })
 
-const ht = $<HTMLCanvasElement>('#halftone')
-const hctx = ht.getContext('2d')!
-function halftoneFlash() {
-  if (reduced) return
-  const w = (ht.width = ht.clientWidth || 260)
-  const h = (ht.height = ht.clientHeight || 146)
-  let t = 0
-  const step = () => {
-    hctx.clearRect(0, 0, w, h)
-    const a = 1 - t / 18
-    hctx.fillStyle = `rgba(255,0,128,${a})`
-    for (let y = 4; y < h; y += 8) {
-      for (let x = 4; x < w; x += 8) {
-        const r = Math.max(0, 3.6 * a * (0.6 + 0.4 * Math.sin(x * 0.08 + y * 0.05 + t)))
-        hctx.beginPath()
-        hctx.arc(x, y, r, 0, Math.PI * 2)
-        hctx.fill()
-      }
-    }
-    if (t++ < 18) requestAnimationFrame(step)
-    else hctx.clearRect(0, 0, w, h)
-  }
-  step()
-}
-
-const pin = $('#pin')
-const hero = $('#hero')
-const about = $('#about')
-const stack = $('#stack')
-const aboutH = $('#about-h')
-const stackH = $('#stack-h')
-const aboutLinks = $('#about-links')
-const follow = $('#about-follow')
-const desktop = matchMedia('(min-width: 900px)')
-let fx = 0
-let fy = 0
-
-function layout() {
-  pin.style.height = desktop.matches ? `${innerHeight * 7}px` : ''
-  if (!desktop.matches) [hero, about, stack].forEach((s) => (s.style.transform = ''))
-}
-layout()
-addEventListener('resize', layout)
+/* Keep a focused tile in view */
+let focusTarget: HTMLElement | null = null
+wall.addEventListener('focusin', (e) => {
+  const t = (e.target as HTMLElement).closest<HTMLElement>('.tile')
+  if (!t) return
+  focusTarget = t
+})
 
 function frame() {
+  const W = innerWidth
   const H = innerHeight
-  if (desktop.matches) {
-    const y = -pin.getBoundingClientRect().top / H
-    const aboutIn = clamp((y - 0.4) / 1)
-    const aboutRead = clamp((y - 1.4) / 2)
-    const stackIn = clamp((y - 3.4) / 1.2)
-    const stackRead = clamp((y - 4.4) / 1.2)
-    hero.style.transform = `translateY(${-aboutIn * 30}%)`
-    about.style.transform = `translate(${-stackIn * 100}%, ${(1 - aboutIn) * 100}%)`
-    stack.style.transform = `translateX(${(1 - stackIn) * 100}%)`
-    wipe(aboutH, aboutRead)
-    aboutLinks.style.setProperty('--fill', String(clamp(aboutRead * 1.6)))
-    about.classList.toggle('done', aboutRead > 0.95)
-    wipe(stackH, stackRead)
-    stack.classList.toggle('done', stackRead > 0.9)
-  } else {
-    for (const [el, h] of [[about, aboutH], [stack, stackH]] as const) {
-      wipe(h, clamp((H - el.getBoundingClientRect().top) / (H * 0.9)))
-    }
-    aboutLinks.style.setProperty('--fill', '1')
+  const size = W < 700 ? Math.max(104, (W - 28) / 3) : Math.max(150, Math.min(250, W / 5.6))
+  const step = size + 8
+  const wallW = COLS * step
+  const maxY = (ROWS - 1) / 2 * step
+  if (focusTarget) {
+    const c = Number(focusTarget.dataset.c)
+    const r = Number(focusTarget.dataset.r)
+    let x = c * step + ox
+    x = ((((x + wallW / 2) % wallW) + wallW) % wallW) - wallW / 2
+    vx = -x * 0.12
+    vy = (-(r - MID) * step - oy) * 0.12
+    if (Math.abs(x) < 2) focusTarget = null
   }
-  wipe($('#footer-h'), clamp((H - $('#contact').getBoundingClientRect().top) / (H * 0.7)))
-
-  const ar = about.getBoundingClientRect()
-  const inside = fine && mouse.x > ar.left && mouse.x < ar.right && mouse.y > ar.top && mouse.y < ar.bottom
-  fx += (mouse.x - ar.left - fx) * 0.1
-  fy += (mouse.y - ar.top - fy) * 0.1
-  follow.style.transform = `translate(${fx}px, ${fy}px) translate(-50%, -50%)`
-  follow.classList.toggle('on', inside)
-
+  ox += vx
+  oy = Math.max(-maxY, Math.min(maxY, oy + vy))
+  if (!dragging && !focusTarget) {
+    vx += (drift - vx) * 0.05
+    vy *= 0.9
+  }
+  const px = fine ? (mouse.x / W - 0.5) * -30 : 0
+  const py = fine ? (mouse.y / H - 0.5) * -20 : 0
+  const R = W * 1.35
+  const Ry = H * 3.2
+  for (const t of tiles) {
+    const c = Number(t.dataset.c)
+    const r = Number(t.dataset.r)
+    let x = c * step + ox + px
+    x = ((((x + wallW / 2) % wallW) + wallW) % wallW) - wallW / 2
+    const y = (r - MID) * step + oy + py
+    const ax = x / R
+    const ay = y / Ry
+    const X = R * Math.sin(ax)
+    const Y = Ry * Math.sin(ay)
+    const Z = R * (Math.cos(ax) - 1) + Ry * (Math.cos(ay) - 1) * 0.6
+    t.style.width = t.style.height = `${size}px`
+    t.style.transform = `translate3d(${X - size / 2}px, ${Y - size / 2}px, ${Z}px) rotateY(${ax}rad) rotateX(${-ay * 0.6}rad)`
+    t.style.visibility = Math.abs(ax) > 1.45 ? 'hidden' : ''
+  }
   requestAnimationFrame(frame)
 }
-
-show(0)
-requestAnimationFrame(frame)
+frame()

@@ -4,19 +4,19 @@
 .pj-slide { background: center / cover; clip-path: inset(0 0 0 100%); transform: scale(1.1); transition: clip-path 1s var(--ease), transform 9s linear; }
 .pj-slide.on { clip-path: inset(0 0 0 0); transform: scale(1); z-index: 2; }
 .pj-slide.off { clip-path: inset(0 0 0 0); z-index: 1; }
-.pj-slides::after { content: ''; position: absolute; inset: 0; z-index: 3; background: linear-gradient(180deg, rgba(0,0,0,.25), transparent 30%, transparent 60%, rgba(0,0,0,.45)); }
+.pj-slides::after { content: ''; position: absolute; inset: 0; z-index: 3; background: var(--scan), linear-gradient(180deg, rgba(12,0,6,.55), rgba(59,0,25,.25) 30%, rgba(59,0,25,.2) 60%, rgba(12,0,6,.75)); }
 .pj-hit { position: absolute; inset: 0; z-index: 4; }
 
 .pj-back, .pj-live, .pj-meta { position: absolute; z-index: 5; font-size: 12px; }
 .pj-back { left: 10px; top: 15vh; }
 .pj-back:hover { text-decoration: underline; }
 .pj-live { right: 10px; top: 15vh; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-transform: uppercase; }
-.pj-live b { font-size: 15px; }
-.pj-live:hover b { color: var(--mint); }
+.pj-live b { font-size: 15px; color: var(--pink); }
+.pj-live:hover b { color: var(--white); }
 .pj-meta { top: 53vh; display: flex; flex-direction: column; gap: 4px; }
 .pj-meta.left { left: 10px; }
 .pj-meta.right { right: 10px; align-items: flex-end; }
-.pj-meta .dim { opacity: .7; text-transform: uppercase; }
+.pj-meta .dim { color: var(--pink); text-transform: uppercase; }
 .pj-meta a:hover { text-decoration: underline; }
 
 .pj-bottom { position: absolute; z-index: 5; left: 10px; right: 10px; bottom: 10px; display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; pointer-events: none; }
@@ -28,9 +28,9 @@
 .pj-thumbs button { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
 .pj-thumbs img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.6) brightness(.7); transition: filter .3s, transform .5s; }
 .pj-thumbs button:hover img, .pj-thumbs button.on img { filter: none; }
-.pj-thumbs button.on::after { content: ''; position: absolute; inset: 0; border: 2px solid var(--white); }
+.pj-thumbs button.on::after { content: ''; position: absolute; inset: 0; border: 2px solid var(--pink); }
 .pj-progress { height: 2px; margin-top: 6px; background: rgba(255,255,255,.25); }
-.pj-progress i { display: block; height: 100%; background: var(--white); transform: scaleX(0); transform-origin: left; }
+.pj-progress i { display: block; height: 100%; background: var(--pink); transform: scaleX(0); transform-origin: left; }
 .pj-progress i.run { animation: pjfill var(--dur, 8s) linear forwards; }
 @keyframes pjfill { to { transform: scaleX(1); } }
 
